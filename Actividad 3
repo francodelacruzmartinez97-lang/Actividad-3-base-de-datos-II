@@ -1,0 +1,54 @@
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE cuenta (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    monto NUMERIC(10,2) CHECK (monto >= 0),
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
+
+INSERT INTO usuarios (nombre, apellido, email)
+VALUES
+('Juan', 'Perez', 'juan@gmail.com'),
+('Maria', 'Lopez', 'maria@gmail.com');
+
+INSERT INTO cuenta (usuario_id, monto)
+VALUES
+(1, 1000.00),
+(2, 500.00);
+
+SELECT * FROM usuarios;
+SELECT * FROM cuenta;
+
+BEGIN;
+
+UPDATE cuenta
+SET monto = monto - 200
+WHERE usuario_id = 1;
+
+UPDATE cuenta
+SET monto = monto + 200
+WHERE usuario_id = 2;
+
+COMMIT;
+
+SELECT * FROM cuenta;
+
+BEGIN;
+
+UPDATE cuenta
+SET monto = monto - 5000
+WHERE usuario_id = 1;
+
+UPDATE cuenta
+SET monto = monto + 5000
+WHERE usuario_id = 2;
+
+ROLLBACK;
+
+
